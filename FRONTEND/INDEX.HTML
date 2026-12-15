@@ -1,0 +1,442 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseIQ - Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="logo">ExpenseIQ</h2>
+
+            <nav class="navigation">
+                <a href="#" class="active" data-page="dashboard">Dashboard</a>
+                <a href="#" data-page="transactions">Transactions</a>
+                <a href="#" data-page="budgets">Budgets</a>
+                <a href="#" data-page="analytics">Analytics</a>
+                <a href="#" data-page="settings">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page active-page" id="dashboard">
+
+                <header class="header">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Welcome back! Here's your financial overview.</p>
+                    </div>
+
+                    <button class="add-btn">+ Add Transaction</button>
+                </header>
+
+                <section class="summary-cards">
+                    <div class="card">
+                        <p>Total Balance</p>
+                        <h2 id="totalBalance">₹0.00</h2>
+                    </div>
+
+                    <div class="card">
+                        <p>Total Income</p>
+                        <h2 id="totalIncome">₹0.00</h2>
+                    </div>
+
+                    <div class="card">
+                        <p>Total Expenses</p>
+                        <h2 id="totalExpenses">₹0.00</h2>
+                    </div>
+                </section>
+
+                <section class="transactions monthly-summary-panel" id="monthlySummaryPanel" hidden>
+                    <h2>This Month at a Glance</h2>
+                    <div class="monthly-summary-values">
+                        <div><span>Income</span><strong id="monthlySummaryIncome">₹0.00</strong></div>
+                        <div><span>Expenses</span><strong id="monthlySummaryExpenses">₹0.00</strong></div>
+                        <div><span>Net Savings</span><strong id="monthlySummaryBalance">₹0.00</strong></div>
+                    </div>
+                </section>
+
+                <section class="transactions">
+                    <h2>Recent Transactions</h2>
+                    <div id="recentTransactionList">
+                        <p>No transactions yet.</p>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- TRANSACTIONS PAGE -->
+            <section class="page" id="transactions">
+
+                <header class="header">
+                    <div>
+                        <h1>Transactions</h1>
+                        <p>Manage all your income and expenses.</p>
+                    </div>
+
+                    <button class="add-btn">+ Add Transaction</button>
+                </header>
+
+                <section class="transactions">
+                    <h2>All Transactions</h2>
+                    <div id="transactionList">
+                        <p>No transactions yet.</p>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- BUDGETS PAGE -->
+            <section class="page" id="budgets">
+
+                <header class="header">
+                    <div>
+                        <h1>Budgets</h1>
+                        <p>Plan and monitor your monthly spending.</p>
+                    </div>
+                </header>
+
+                <!-- CURRENT MONTH BUDGET -->
+                <section class="transactions budget-section">
+
+                    <h2>Current Month Budget</h2>
+
+                    <div class="budget-input">
+                        <label for="budgetLimit">
+                            Set Monthly Spending Limit (₹)
+                        </label>
+
+                        <div class="budget-form">
+                            <input
+                                type="number"
+                                id="budgetLimit"
+                                min="1"
+                                placeholder="Enter your budget"
+                            >
+
+                            <button id="saveBudgetBtn" class="add-btn">
+                                Save Budget
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="budget-summary">
+
+                        <div>
+                            <p>Monthly Budget</p>
+                            <h2 id="budgetTotal">₹0.00</h2>
+                        </div>
+
+                        <div>
+                            <p>Amount Spent</p>
+                            <h2 id="budgetSpent">₹0.00</h2>
+                        </div>
+
+                        <div>
+                            <p>Remaining</p>
+                            <h2 id="budgetRemaining">₹0.00</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="budget-progress">
+                        <div id="budgetProgressBar"></div>
+                    </div>
+
+                    <p id="budgetMessage">
+                        Set a monthly budget to get started.
+                    </p>
+
+                </section>
+
+                <!-- PAST MONTH BUDGET HISTORY -->
+                <section class="transactions budget-history-section">
+
+                    <h2>Budget History</h2>
+
+                    <p class="section-description">
+                        Check your spending and budget status for previous months.
+                    </p>
+
+                    <div id="budgetHistoryList">
+                        <p>No previous budget history available.</p>
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- ANALYTICS PAGE -->
+            <section class="page" id="analytics">
+
+                <header class="header">
+                    <div>
+                        <h1>Analytics</h1>
+                        <p>Understand your spending patterns.</p>
+                    </div>
+                </header>
+
+                <section class="transactions chart-card">
+
+                    <div class="analytics-header">
+                        <div>
+                            <h2>Category-wise Expenses</h2>
+                            <p class="section-description">
+                                Explore how your expenses are distributed.
+                            </p>
+                        </div>
+
+                        <div class="month-filter">
+                            <label for="analyticsMonth">Select Month</label>
+
+                            <select id="analyticsMonth">
+                                <option value="">Select Month</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <p id="analyticsMessage">
+                        Select a month to view category-wise expenses.
+                    </p>
+
+                </section>
+
+            </section>
+
+            <!-- SETTINGS PAGE -->
+            <section class="page" id="settings">
+
+                <header class="header">
+                    <div>
+                        <h1>Settings</h1>
+                        <p>Manage your application preferences.</p>
+                    </div>
+                </header>
+
+                <div class="settings-grid">
+
+                    <!-- PROFILE SETTINGS -->
+                    <section class="transactions settings-card">
+                        <div class="settings-card-heading">
+                            <div>
+                                <h2>Profile Settings</h2>
+                                <p class="section-description">Update the details shown in your ExpenseIQ profile.</p>
+                            </div>
+                            <span class="settings-icon">👤</span>
+                        </div>
+
+                        <form id="profileForm" class="settings-form">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" placeholder="Enter your name" maxlength="60">
+
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" placeholder="Enter your email address" maxlength="100">
+
+                            <button type="submit" class="add-btn settings-save-btn">Save Profile</button>
+                            <p class="settings-feedback" id="profileFeedback" aria-live="polite"></p>
+                        </form>
+                    </section>
+
+
+                    <!-- NOTIFICATIONS -->
+                    <section class="transactions settings-card">
+                        <div class="settings-card-heading">
+                            <div>
+                                <h2>Notifications</h2>
+                                <p class="section-description">Control the reminders displayed inside ExpenseIQ.</p>
+                            </div>
+                            <span class="settings-icon">🔔</span>
+                        </div>
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h3>Budget Warning</h3>
+                                <p>Show a warning when your monthly spending exceeds your budget.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="budgetNotification">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row">
+                            <div>
+                                <h3>Monthly Spending Summary</h3>
+                                <p>Show a summary of this month's income and expenses on the dashboard.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="monthlySummaryNotification">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <p class="settings-feedback" id="notificationFeedback" aria-live="polite"></p>
+                    </section>
+
+                    <!-- DATA MANAGEMENT -->
+                    <section class="transactions settings-card">
+                        <div class="settings-card-heading">
+                            <div>
+                                <h2>Data Management</h2>
+                                <p class="section-description">Export a copy of your records or clear transaction data.</p>
+                            </div>
+                            <span class="settings-icon">🗂️</span>
+                        </div>
+
+                        <div class="settings-action-row">
+                            <div>
+                                <h3>Export Transactions</h3>
+                                <p>Download all saved transactions as a CSV file.</p>
+                            </div>
+                            <button type="button" class="secondary-btn" id="exportCsvBtn">Export CSV</button>
+                        </div>
+
+                        <div class="settings-action-row danger-row">
+                            <div>
+                                <h3>Clear All Transactions</h3>
+                                <p>Delete all income and expense records from your account.</p>
+                            </div>
+                            <button type="button" class="danger-action-btn" id="clearTransactionsBtn">Clear Data</button>
+                        </div>
+                        <p class="settings-feedback" id="dataFeedback" aria-live="polite"></p>
+                    </section>
+
+                    <!-- ABOUT -->
+                    <section class="transactions settings-card about-settings-card">
+                        <div class="settings-card-heading">
+                            <div>
+                                <h2>About ExpenseIQ</h2>
+                                <p class="section-description">A simple space to track, understand and manage your money.</p>
+                            </div>
+                            <span class="settings-icon">💜</span>
+                        </div>
+
+                        <div class="about-details">
+                            <div><span>Application</span><strong>ExpenseIQ</strong></div>
+                            <div><span>Version</span><strong>1.0</strong></div>
+                            <div><span>Frontend</span><strong>HTML · CSS · JavaScript</strong></div>
+                            <div><span>Backend</span><strong>Java · Spring Boot</strong></div>
+                            <div><span>Database</span><strong>MySQL</strong></div>
+                        </div>
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ADD / EDIT MODAL -->
+        <div class="modal" id="transactionModal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add Transaction</h2>
+
+                    <button id="closeModal" class="close-btn">
+                        &times;
+                    </button>
+                </div>
+
+                <form id="transactionForm">
+
+                    <input type="hidden" id="transactionId">
+
+                    <label>Transaction Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Grocery Shopping"
+                        required
+                    >
+
+                    <label>Amount (₹)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <label>Transaction Type</label>
+                    <select id="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label>Date</label>
+                    <input type="date" id="date" required>
+
+                    <button type="submit" class="save-btn" id="saveBtn">
+                        Save Transaction
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+    <!-- CUSTOM DELETE CONFIRMATION POPUP -->
+<div class="confirm-modal" id="confirmModal">
+
+    <div class="confirm-modal-content">
+
+        <div class="confirm-modal-icon">!</div>
+
+        <h2 id="confirmTitle">Delete Transaction?</h2>
+
+        <p id="confirmMessage">
+            Are you sure you want to delete this transaction?
+        </p>
+
+        <div class="confirm-modal-actions">
+
+            <button type="button" id="confirmCancelBtn">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmDeleteBtn">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
